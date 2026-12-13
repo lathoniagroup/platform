@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+package-lock.json
+packages/contracts/artifacts
+packages/contracts/cache
+packages/contracts/typechain-types

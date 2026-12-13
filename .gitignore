@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+packages/contracts/artifacts/
+packages/contracts/cache/
+packages/contracts/typechain-types/
+.DS_Store

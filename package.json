@@ -1,0 +1,58 @@
+{
+  "name": "open-infrastructure",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open Infrastructure Protocol (OIP) \u2014 reference implementation: policy engine (RBAC/ABAC/SoD), organizational readiness engine, proposal lifecycle, escrow contract, MCP server and web app.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/api",
+    "packages/mcp-server",
+    "packages/contracts",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "npm run build -w @oip/core && npm run build -w @oip/api && npm run build -w @oip/mcp-server && npm run build -w @oip/web",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run build -w @oip/core && npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:policy": "vitest run --project policy",
+    "test:contracts": "npm run test -w @oip/contracts",
+    "dev:api": "npm run dev -w @oip/api",
+    "dev:web": "npm run dev -w @oip/web",
+    "mcp": "npm run start -w @oip/mcp-server",
+    "ci": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run test:contracts && npm run build && npm run audit:prod",
+    "test:web": "vitest run --project web",
+    "audit:prod": "npm audit --omit=dev --audit-level=high"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@coinbase/cds-common": {
+      "zod": "$zod"
+    },
+    "@coinbase/cds-mcp-server": {
+      "zod": "$zod"
+    },
+    "react": "~19.1.10",
+    "react-dom": "~19.1.10"
+  }
+}

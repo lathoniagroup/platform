@@ -1,0 +1,43 @@
+name: CD
+
+# Builds release artifacts after CI passes on main. Nothing is deployed and nothing is made public:
+# hosting and any testnet deployment are switched on deliberately later, with their own secrets.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run compile -w @oip/contracts
+      - name: Collect artifacts
+        run: |
+          mkdir -p release
+          cp -r apps/web/dist release/web
+          cp -r packages/api/dist release/api
+          cp -r packages/mcp-server/dist release/mcp-server
+          cp -r packages/core/dist release/core
+          cp -r packages/contracts/artifacts/contracts release/contracts
+          git rev-parse HEAD > release/COMMIT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: oip-release-${{ github.run_number }}
+          path: release/
+          retention-days: 30

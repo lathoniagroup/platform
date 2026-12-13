@@ -1,0 +1,6 @@
+# Changes to who may do what, and to the company rules, need the owner's review.
+/packages/core/src/policy/       @saricital
+/packages/core/src/readiness/    @saricital
+/packages/core/src/config.ts     @saricital
+/packages/contracts/contracts/   @saricital
+/.github/                        @saricital
